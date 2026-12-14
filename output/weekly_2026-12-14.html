@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 热点周报 - 2026-12-14</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f6f8fa;
+            color: #24292f;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: linear-gradient(135deg, #24292f 0%, #2d333b 100%);
+            color: white;
+            margin-bottom: 30px;
+            border-radius: 12px;
+        }
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        header .subtitle {
+            color: #8b949e;
+            font-size: 15px;
+        }
+        header .stats {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #58a6ff;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 3px 12px;
+            border-radius: 12px;
+        }
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .nav-link {
+            padding: 6px 14px;
+            background: #f6f8fa;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #24292f;
+            font-size: 13px;
+            border: 1px solid #d0d7de;
+            transition: all 0.2s;
+        }
+        .nav-link:hover {
+            background: #24292f;
+            color: white;
+            border-color: #24292f;
+        }
+        .overview-section {
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid #d0d7de;
+            box-shadow: 0 10px 30px rgba(27, 31, 36, 0.06);
+        }
+        .overview-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #0969da, #1a7f37, #bc4c00);
+        }
+        .picks-section {
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid #d0d7de;
+            box-shadow: 0 10px 30px rgba(27, 31, 36, 0.06);
+        }
+        .picks-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #1a7f37, #0969da);
+        }
+        .overview-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .picks-header {
+            margin-bottom: 18px;
+        }
+        .overview-eyebrow,
+        .overview-kicker {
+            display: inline-block;
+            color: #0969da;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .overview-header h2,
+        .picks-header h2 {
+            margin-top: 3px;
+            font-size: 26px;
+            line-height: 1.25;
+            color: #24292f;
+        }
+        .overview-date {
+            min-width: 58px;
+            padding: 8px 10px;
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            color: #57606a;
+            background: #f6f8fa;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .overview-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+            gap: 18px;
+        }
+        .overview-section .overview-content,
+        .picks-content {
+            grid-template-columns: 1fr;
+        }
+        .picks-content .overview-part {
+            background: transparent;
+            border: 0;
+            padding: 0;
+        }
+        .picks-content .overview-part-heading {
+            display: none;
+        }
+        .overview-part {
+            min-width: 0;
+            border: 1px solid #d8dee4;
+            border-radius: 10px;
+            background: #fbfbfc;
+            padding: 18px;
+        }
+        .overview-part-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .overview-part-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #24292f;
+            margin: 0;
+        }
+        .trends-list {
+            display: grid;
+            gap: 12px;
+        }
+        .trend-item {
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr);
+            gap: 12px;
+            font-size: 14px;
+            color: #424a53;
+            line-height: 1.7;
+            padding: 14px;
+            border: 1px solid #d8dee4;
+            border-radius: 8px;
+            background: white;
+        }
+        .trend-item h4,
+        .pick-item h4 {
+            margin: 0 0 4px;
+            color: #24292f;
+            font-size: 14px;
+            line-height: 1.35;
+        }
+        .trend-item p,
+        .pick-item p {
+            margin: 0;
+        }
+        .overview-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ddf4ff;
+            color: #0969da;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .picks-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .pick-item {
+            display: grid;
+            grid-template-columns: 28px minmax(0, 1fr);
+            gap: 10px;
+            font-size: 14px;
+            color: #424a53;
+            line-height: 1.6;
+            padding: 12px;
+            background: white;
+            border: 1px solid #d8dee4;
+            border-radius: 8px;
+        }
+        .pick-rank {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: #dafbe1;
+            color: #1a7f37;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 22px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d0d7de;
+            margin-bottom: 20px;
+        }
+        .section-title .count {
+            font-size: 14px;
+            color: #8b949e;
+            font-weight: normal;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #d0d7de;
+            transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s, background-color 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card.is-marked {
+            background: #fff8dc;
+            border-color: #d4a72c;
+            box-shadow: 0 4px 14px rgba(212, 167, 44, 0.18);
+        }
+        .card.is-marked .card-title {
+            color: #8250df;
+        }
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        .card.is-marked:hover {
+            box-shadow: 0 6px 18px rgba(212, 167, 44, 0.24);
+        }
+        .card-header {
+            margin-bottom: 12px;
+        }
+        .card-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0969da;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .card-title:hover {
+            text-decoration: underline;
+        }
+        .source-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            color: white;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .mark-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 25px;
+            padding: 0 8px;
+            border: 1px solid #d0d7de;
+            border-radius: 13px;
+            background: #ffffff;
+            color: #57606a;
+            cursor: pointer;
+            font-size: 12px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .mark-button:hover {
+            border-color: #d4a72c;
+            color: #8250df;
+            background: #fff8dc;
+        }
+        .mark-button[aria-pressed="true"] {
+            border-color: #d4a72c;
+            background: #d4a72c;
+            color: #24292f;
+            font-weight: 700;
+        }
+        .mark-icon {
+            font-size: 14px;
+            line-height: 1;
+        }
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #656d76;
+        }
+        .lang-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .lang-name { font-weight: 500; }
+        .stars { color: #e3b341; font-weight: 500; }
+        .gained { color: #1a7f37; font-size: 12px; }
+        .card-body {
+            flex: 1;
+            font-size: 14px;
+            color: #424a53;
+            line-height: 1.7;
+        }
+        .card-body p {
+            margin-bottom: 0;
+        }
+        .summary-section {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 4px;
+            border: 1px solid;
+            white-space: nowrap;
+            flex-shrink: 0;
+            background: rgba(0,0,0,0.02);
+        }
+        .section-content {
+            font-size: 13.5px;
+            color: #424a53;
+        }
+        .card-footer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .repo-link {
+            font-size: 13px;
+            color: #0969da;
+            text-decoration: none;
+        }
+        .repo-link:hover { text-decoration: underline; }
+        .community-link {
+            font-size: 12px;
+            color: #656d76;
+            text-decoration: none;
+            background: #f6f8fa;
+            padding: 2px 8px;
+            border-radius: 10px;
+            border: 1px solid #d0d7de;
+        }
+        .community-link:hover {
+            background: #eaeef2;
+        }
+        .release-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #d0d7de;
+            font-size: 13px;
+        }
+        .release-tag {
+            background: #ddf4ff;
+            color: #0969da;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .release-date { color: #8b949e; }
+        .release-link {
+            color: #0969da;
+            text-decoration: none;
+            margin-left: auto;
+        }
+        .release-link:hover { text-decoration: underline; }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #8b949e;
+            font-size: 13px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .overview-section,
+            .picks-section {
+                padding: 22px 16px;
+                border-radius: 10px;
+            }
+            .overview-header {
+                margin-bottom: 18px;
+            }
+            .overview-header h2 {
+                font-size: 22px;
+            }
+            .picks-header h2 {
+                font-size: 22px;
+            }
+            .overview-content {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .picks-list {
+                grid-template-columns: 1fr;
+            }
+            .overview-part {
+                padding: 14px;
+            }
+            .trend-item {
+                grid-template-columns: 34px minmax(0, 1fr);
+                padding: 12px;
+            }
+            .overview-number {
+                width: 30px;
+                height: 30px;
+            }
+            .pick-item {
+                padding: 11px;
+            }
+            header h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GitHub 热点周报</h1>
+            <div class="subtitle">2026-12-14</div>
+            <div class="stats">共收录 50 个热点项目</div>
+        </header>
+
+        <nav><a href="#section-overview" class="nav-link">本周概览</a><a href="#section-picks" class="nav-link">精选推荐</a><a href="#section-trending" class="nav-link">GitHub Trending (30)</a><a href="#section-star_growth" class="nav-link">Star 飙升 (12)</a><a href="#section-hackernews" class="nav-link">HackerNews 热议 (2)</a><a href="#section-releases" class="nav-link">新版本发布 (6)</a></nav>
+
+        
+    <section class="overview-section" id="section-overview">
+        <div class="overview-header">
+            <div>
+                <span class="overview-eyebrow">Weekly Brief</span>
+                <h2>本周趋势概览</h2>
+            </div>
+            <span class="overview-date">12.14</span>
+        </div>
+        <div class="overview-content">
+            
+        <div class="overview-part overview-trends">
+            <div class="overview-part-heading">
+                <span class="overview-kicker">Trends</span>
+                <h3 class="overview-part-title">趋势综述</h3>
+            </div>
+            <div class="trends-list">
+                <article class="trend-item">
+                    <span class="overview-number">01</span>
+                    <p>本周最显著的趋势是AI编程代理从&quot;单兵作战&quot;走向&quot;舰队化编排与行为约束&quot;。一方面，Orca、icm-architect、open-factory-spec等项目试图解决多代理统一调度与团队级配置共享问题，信号是开发者不再满足于单个Claude Code或Codex实例，而是需要管理一支代理舰队并让配置可度量、可复用；另一方面，ponytail、context-mode等工具从&quot;约束代理行为&quot;和&quot;压缩代理上下文&quot;切入，说明社区开始关注代理的过度设计倾向与上下文窗口浪费问题，AI编程正从&quot;能跑&quot;进入&quot;跑得省、跑得稳&quot;的精细化阶段。涉及项目：orca、icm-architect、open-factory-spec、ponytail、context-mode、archify。</p>
+                </article>
+                <article class="trend-item">
+                    <span class="overview-number">02</span>
+                    <p>第二个趋势是本地化AI运行与训练的全面桌面化。unsloth、locally-uncensored、all-uncensored-ai、llmfit、magnitude等一批项目集中出现，共同指向&quot;让普通Mac和PC跑起大模型&quot;这一目标，信号是用户对云端订阅成本和数据隐私的双重顾虑正在催生一个完整的本地AI工具链——从硬件检测选模型、分层卸载推理到一键安装调优，本地部署的门槛被系统性拉低。涉及项目：unsloth、locally-uncensored、all-uncensored-ai、llmfit、magnitude、sleepytoken。</p>
+                </article>
+                <article class="trend-item">
+                    <span class="overview-number">03</span>
+                    <p>第三个趋势是AI代理开始&quot;接管&quot;真实软件与真实设备。buddy-android让代理直接操作手机屏幕，OpenCLI把已登录的Chrome会话变成确定性接口，Decepticon面向红队自动化渗透，simbox在Linux上编排Apple生态模拟器，这些项目的共同信号是代理的边界正从&quot;写代码&quot;扩展到&quot;操作任意软件界面与设备&quot;，浏览器自动化和移动端操控成为新的基础设施层。涉及项目：buddy-android、OpenCLI、Decepticon、simbox、tear。</p>
+                </article>
+                <article class="trend-item">
+                    <span class="overview-number">04</span>
+                    <p>第四个趋势是生成式UI与多模态统一表示成为新战场。openui用自研流式语言让大模型直接输出可渲染的原生界面并节省token，Qwen-SVG尝试用一套SVG式代码统一视觉、语言与音频生成，archify把复杂信息转成可交互图表，信号是&quot;模型输出什么格式&quot;正从纯文本/JSON向结构化、可渲染、跨模态的紧凑表示演进。涉及项目：openui、Qwen-SVG、archify、langcore-live2d-studio。</p>
+                </article>
+                <article class="trend-item">
+                    <span class="overview-number">05</span>
+                    <p>第五个趋势是AI安全与访问治理进入代理时代。Infisical把AI Agent访问权限纳入密钥与特权访问管理，Decepticon从攻击侧推演代理能力边界，两者从攻防两端说明同一个信号：当代理开始持有凭据、操作生产系统，身份与权限治理必须同步升级。涉及项目：Infisical、Decepticon。</p>
+                </article></div>
+        </div>
+        </div>
+    </section>
+    
+    <section class="picks-section" id="section-picks">
+        <div class="picks-header">
+            <div>
+                <span class="overview-eyebrow">Editor's Picks</span>
+                <h2>精选推荐</h2>
+            </div>
+        </div>
+        <div class="overview-content picks-content">
+            
+        <div class="overview-part overview-picks">
+            <div class="overview-part-heading">
+                <span class="overview-kicker">Picks</span>
+                <h3 class="overview-part-title">精选推荐</h3>
+            </div>
+            <div class="picks-list">
+                <article class="pick-item">
+                    <span class="pick-rank">1</span>
+                    <div>
+                        <h4>orca</h4>
+                        <p>本周star数最高的项目之一，把&quot;用自己的订阅驱动多代理舰队&quot;做成桌面/移动/远程三端可用的编排平台，是理解多代理协作落地形态的最佳样本。</p>
+                    </div>
+                </article>
+                <article class="pick-item">
+                    <span class="pick-rank">2</span>
+                    <div>
+                        <h4>magnitude</h4>
+                        <p>用Rust实现跨GPU、内存、SSD的分层卸载推理，直接回应&quot;普通电脑跑大模型&quot;的核心痛点，技术方案扎实且硬件兼容面广，值得研究其调度策略。</p>
+                    </div>
+                </article>
+                <article class="pick-item">
+                    <span class="pick-rank">3</span>
+                    <div>
+                        <h4>context-mode</h4>
+                        <p>以沙箱加SQLite FTS5把工具输出移出上下文窗口、声称压缩约99%字节数，切中了所有编码代理用户最真实的痛点，工程思路简洁可复用。</p>
+                    </div>
+                </article>
+                <article class="pick-item">
+                    <span class="pick-rank">4</span>
+                    <div>
+                        <h4>openui</h4>
+                        <p>自研流式优先语言比JSON最多省67% token并直接渲染原生交互界面，是生成式UI方向少见的全栈框架无关方案，对做AI前端产品的团队参考价值高。</p>
+                    </div>
+                </article>
+                <article class="pick-item">
+                    <span class="pick-rank">5</span>
+                    <div>
+                        <h4>ponytail</h4>
+                        <p>用&quot;最懒的资深开发者&quot;哲学约束AI只写必要代码，兼容约20种主流代理，是代理行为治理这一新兴细分方向的代表性项目，理念鲜明。</p>
+                    </div>
+                </article>
+                <article class="pick-item">
+                    <span class="pick-rank">6</span>
+                    <div>
+                        <h4>OpenCLI</h4>
+                        <p>把任意网站和已登录Chrome会话转成确定性接口供Agent调用，170+站点适配器加MCP支持，是浏览器自动化基础设施层值得关注的实用工具。</p>
+                    </div>
+                </article>
+                <article class="pick-item">
+                    <span class="pick-rank">7</span>
+                    <div>
+                        <h4>unsloth</h4>
+                        <p>原生跨平台桌面端支持GGUF与MLX等多种格式并覆盖训练与推理，把本地微调门槛降到桌面应用级别，是本地AI工具链中的重量级选手。</p>
+                    </div>
+                </article>
+                <article class="pick-item">
+                    <span class="pick-rank">8</span>
+                    <div>
+                        <h4>Infisical</h4>
+                        <p>在密钥与特权访问管理之上专门增加AI Agent访问控制，是代理时代安全治理的先行者，适合任何要让代理接触生产凭据的团队深入了解。</p>
+                    </div>
+                </article></div>
+        </div>
+        </div>
+    </section>
+        <section class="section" id="section-trending">
+            <h2 class="section-title">🔥 GitHub Trending <span class="count">(30)</span></h2>
+            <div class="card-grid">
+                
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/stablyai/orca">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/stablyai/orca" target="_blank" class="card-title">stablyai/orca</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (typescript)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3178c6"></span>
+                <span class="lang-name">TypeScript</span>
+                <span class="stars">&#9733; 182,254</span><span class="gained">+19,830 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Orca 是一个开源的多智能体编排平台，让用户用自己的订阅（如 Claude Code、Codex、Grok 等）同时运行一支机器人舰队，解决多 AI 编码代理统一调度与远程协作的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">自带订阅即可驱动多代理舰队、桌面/移动/远程运行时三端覆盖、可从 Slack 或手机发起任务并在需要时一键切回 IDE 接管。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合重度使用 AI 编码代理的开发者与团队，用于并行跑多个编码任务、远程监控代理执行、在 Slack 或移动端随时下达与跟进指令。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">以“自带模型订阅 + 开源 + 多端远程”的组合切中代理式编程的痛点，加上 18 万级 Star 与活跃社区（Discord、X）带来的传播效应，近期关注度很高。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/stablyai/orca" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/magnitudedev/magnitude">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/magnitudedev/magnitude" target="_blank" class="card-title">magnitudedev/magnitude</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (overall)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#dea584"></span>
+                <span class="lang-name">Rust</span>
+                <span class="stars">&#9733; 19,423</span><span class="gained">+8,800 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Magnitude 是一个开源推理引擎，通过将模型权重分散到 GPU、内存和 SSD 上来运行大模型，让普通 Mac 和 PC 也能跑起强大的开源模型。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">跨 GPU、RAM、SSD 的分层卸载调度、兼容 Apple Silicon、NVIDIA、AMD、Intel 及纯 CPU 的广泛硬件支持、一键接入 Pi、OpenCode、Hermes 等现有 Agent 工具。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合硬件配置有限但希望本地运行开源大模型的个人开发者，以及需要为本地 Agent 提供推理后端的用户。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">以 Rust 实现、近 2 万 Star，切中本地大模型推理的显存瓶颈痛点，且主打“用现有硬件”和开箱即用的 Agent 集成，契合当下本地化 AI 部署的热潮。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/magnitudedev/magnitude" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/DietrichGebert/ponytail">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/DietrichGebert/ponytail" target="_blank" class="card-title">DietrichGebert/ponytail</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (javascript)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#f1e05a"></span>
+                <span class="lang-name">JavaScript</span>
+                <span class="stars">&#9733; 212,951</span><span class="gained">+6,037 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Ponytail 是一个面向 AI 编程代理的行为约束工具，旨在让 AI 像“最懒的资深开发者”一样思考，只写必要的最少代码，避免过度设计和冗余实现。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">以“最好的代码是从未写过的代码”为核心哲学、通过提示词/规则约束 AI 代理输出极简实现、兼容约 20 种主流 AI 编程代理。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合使用 Claude Code、Cursor、Copilot 等 AI 编程代理的开发者，尤其适用于希望抑制 AI 过度生成代码、减少技术债和审查负担的团队。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">切中当前 AI 编程代理“代码膨胀、过度工程化”的普遍痛点，理念反直觉且易于传播，加上跨代理兼容性，使其在短时间内获得极高关注度。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/DietrichGebert/ponytail" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/tt-a1i/archify">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/tt-a1i/archify" target="_blank" class="card-title">tt-a1i/archify</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (javascript)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#f1e05a"></span>
+                <span class="lang-name">JavaScript</span>
+                <span class="stars">&#9733; 110,102</span><span class="gained">+5,253 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Archify 是一个面向 AI 编程代理的 Agent Skill，能把任何想法、计划或代码库转成可交互的 HTML 图表或单页答案，解决“复杂信息难以直观理解与分享”的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">支持 10 种图表类型与 4 种风格的单页答案、内置架构诊断（Architecture Diagnosis）能力、可生成 1080p 故事视频与 PR/MR 讲解走查。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合使用 Claude Code、Codex、Cursor 等 AI 编程代理的开发者、架构师和产品/技术写作者，用于系统架构梳理、方案评审、代码库讲解、PR 走查以及学习地图、行程规划等可视化表达。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">以“Agent Skill”形态切入 AI 编程工作流，把图表生成、架构诊断与视频讲解打包成开箱即用的能力，且免费开源、多语言文档齐全，契合当下 AI 代理生态的爆发式关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/tt-a1i/archify" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/RinDig/icm-architect">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/RinDig/icm-architect" target="_blank" class="card-title">RinDig/icm-architect</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (overall)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 12,225</span><span class="gained">+5,251 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">icm-architect 是一个遵循开放 Agent Skills 格式的智能体技能，用于把任意流程、想法或问题设计成以文件夹结构承载的 ICM 工作区，或将现有目录重构为这种结构，从而用结构替代多智能体编排代码。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">以编号文件夹表达执行顺序、以层级表达上下文作用域、以纯 Markdown 文件承载状态，实现可解释的上下文方法论；提供 Build 与 Restructure 双模式，后者可审计文件并分类为目录、契约、工厂、产物与死文件；基于序列、货架、目录三种原语组合出 Pipeline、Record library、Knowledge bundle、Context map、System map 等可嵌套形态，且每步以人工、脚本或小模型检查收尾。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合希望摆脱复杂多智能体框架、追求可读可审计工作流的开发者与研究者，也适合把已有仓库、知识库或笔记库整理为结构化智能体工作区的团队，可在 Codex、Gemini CLI、Claude Code、Cursor、GitHub Copilot 等支持 SKILL.md 的智能体中直接使用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">项目以“文件夹即智能体架构”的极简理念切中当前智能体编排过度工程化的痛点，配合 arXiv 论文与社区背书，加上跨平台兼容和零代码迁移能力，因而在短时间内获得大量关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/RinDig/icm-architect" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/langbot-app/LangBot">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/langbot-app/LangBot" target="_blank" class="card-title">langbot-app/LangBot</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (overall)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 24,688</span><span class="gained">+4,981 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">LangBot 是一个开源的多平台 AI Agent 框架，让 AI 助手直接接入各类聊天软件中执行任务，解决社区运营、客服问答和日常事务自动化的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">统一接入 Discord、Slack、Telegram、企业微信、飞书、钉钉、QQ、WhatsApp 等十余种聊天平台、内置 Workflow 工作流编排与知识库、插件体系及扩展市场、兼容 ChatGPT、DeepSeek、Claude、Gemini、Ollama、Dify、n8n、Coze 等主流模型与编排工具。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合社区运营者、企业客服团队和开发者，用于在现有聊天渠道中部署智能客服、群管理助手和内部流程自动化机器人，支持自托管或在线使用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">Star 数接近 2.5 万并登上 Trendshift 榜单，得益于多平台覆盖广、模型与工具生态兼容性强，以及开源自托管与云端双模式降低了落地门槛。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/langbot-app/LangBot" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/thesysdev/openui">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/thesysdev/openui" target="_blank" class="card-title">thesysdev/openui</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (typescript)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3178c6"></span>
+                <span class="lang-name">TypeScript</span>
+                <span class="stars">&#9733; 23,610</span><span class="gained">+4,643 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">OpenUI 是一个全栈、框架无关的生成式 UI 框架，围绕一种紧凑的流式优先语言构建，用于让大模型输出可直接渲染为原生交互界面的 UI 描述。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">自研 OpenUI Lang 比 JSON 最多节省 67% token、框架无关核心配合 React/Vue/Svelte/Angular/SwiftUI/Jetpack Compose 官方运行时、通过 @openuidev/channels 将同一输出渲染为 Slack/Teams/Discord/Telegram/WhatsApp 原生交互消息。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合构建 AI 聊天应用、Agent 前端和对话式产品的开发者，尤其是需要跨 Web 与移动端统一渲染、或把生成式 UI 嵌入即时通讯平台的团队。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">生成式 UI 成为 LLM 应用落地热点，项目以开放标准姿态切入并覆盖多框架与多 IM 渠道，加上 React 侧内置组件库与开箱即用的聊天界面，降低了接入门槛，因而获得大量关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/thesysdev/openui" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/BitterSecurity/Decepticon">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/BitterSecurity/Decepticon" target="_blank" class="card-title">BitterSecurity/Decepticon</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (overall)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 13,267</span><span class="gained">+3,924 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Decepticon 是一个面向红队场景的自主黑客智能体（Autonomous Hacking Agent），旨在用 AI 自动化完成渗透测试与攻击链推演，而非停留在“跑 nmap 写报告”的浅层脚本层面。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">自主规划与多步攻击链执行能力、面向红队工作流的智能体架构、正推进全量 Rust 重写并配套跨平台桌面应用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合红队工程师、渗透测试人员和安全研究团队用于授权范围内的自动化侦察、漏洞验证与攻击路径模拟，也可作为安全教学与演练工具。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">项目以“自主红队智能体”切入 AI 安全热点，加上万级 Star 的社区关注度、Trendshift 榜单曝光以及 Rust 重写与桌面端路线图带来的持续话题性，使其近期快速走红。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/BitterSecurity/Decepticon" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/mksglu/context-mode">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/mksglu/context-mode" target="_blank" class="card-title">mksglu/context-mode</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (overall)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#f1e05a"></span>
+                <span class="lang-name">JavaScript</span>
+                <span class="stars">&#9733; 40,023</span><span class="gained">+3,596 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">这是一个面向编码代理的本地插件，核心作用是把工具输出从代理的上下文窗口中剥离出去，从而大幅压缩上下文占用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">沙箱隔离与 SQLite FTS5 全文检索、上下文字节数减少约 99%、零遥测且数据完全留在本地。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合使用 Claude Code、Codex、Gemini CLI、Copilot CLI 等 11 种编码代理的开发者，尤其是长会话调试、工具输出量大的场景。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">免费本地、跨代理兼容且宣称节省 99% 上下文，切中代理上下文膨胀的痛点，登上 Hacker News 首页与 GitHub Trending，已积累约 4 万 Star 和百万级 npm 下载。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/mksglu/context-mode" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/zed-industries/gpui">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/zed-industries/gpui" target="_blank" class="card-title">zed-industries/gpui</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (rust)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#dea584"></span>
+                <span class="lang-name">Rust</span>
+                <span class="stars">&#9733; 6,619</span><span class="gained">+3,369 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">GPUI 是 Zed 团队开源的 Rust GPU 加速 UI 框架，融合即时模式与保留模式，解决 Rust 生态缺乏高性能原生跨平台界面框架的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">直接调用 Metal、DirectX 11、wgpu 等平台图形 API 实现 120fps 渲染、类 Tailwind 的 Flexbox 布局与样式方法链、无虚拟 DOM 的声明式视图配合显式状态更新（cx.notify）。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要高性能原生桌面或 Web 界面的 Rust 开发者，尤其适用于代码编辑器、IDE、实时协作工具等对帧率和响应延迟敏感的应用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">由 Zed 和 Delta 的生产级实践背书，支持 macOS、Windows、Linux 及 WebAssembly，加上 Rust 桌面 UI 生态稀缺，近期获得大量关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/zed-industries/gpui" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/PurpleDoubleD/locally-uncensored">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" class="card-title">PurpleDoubleD/locally-uncensored</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (typescript)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3178c6"></span>
+                <span class="lang-name">TypeScript</span>
+                <span class="stars">&#9733; 8,939</span><span class="gained">+3,362 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">一款面向桌面的全功能本地 AI 工作室，将对话、图像生成、视频生成与编程智能体集成在同一个免费开源应用中，让用户无需 Docker、终端或云端即可在本地运行模型。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">一站式整合聊天、图像、视频与编码代理四类能力、纯本地运行且零配置安装（选模型即用）、基于 TypeScript 构建并支持 Windows 与 Linux 双平台。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合注重隐私、希望离线使用 AI 能力的个人开发者与创作者，用于本地对话、图像与视频生成以及辅助编程等桌面工作流。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">以“本地化、无审查、开箱即用”为卖点，降低了本地部署大模型的门槛，加上近九千 Star 的社区关注与活跃的 Discord 讨论，使其近期持续受到关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/unslothai/unsloth">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/unslothai/unsloth" target="_blank" class="card-title">unslothai/unsloth</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (python)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 83,978</span><span class="gained">+2,418 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Unsloth 是一个本地桌面应用，用于在个人设备上运行和训练大语言模型及扩散模型，降低本地部署与微调的门槛。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">原生跨平台桌面端（Windows/macOS/Linux）、支持 GGUF 与 MLX 等多种格式、兼容 Qwen4、DeepSeek-V4.1、Gemma 4、FLUX 等主流模型。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合希望在本地私有环境中运行或微调模型的开发者、研究者及注重数据隐私的个人用户。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">Star 数近 8.4 万，因将原本复杂的本地训练流程封装为开箱即用的桌面应用而受到广泛关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/unslothai/unsloth" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/andrewyng/openworker">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/andrewyng/openworker" target="_blank" class="card-title">andrewyng/openworker</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (python)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 23,542</span><span class="gained">+2,385 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">OpenWorker 是吴恩达团队推出的桌面端 AI 工作助手，同时提供 agent harness SDK，让用户在日常工作中调用 AI 完成调研、写作、代码审查等任务，并支持开发者构建自己的智能体桌面与网页应用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">自带桌面应用与 harness SDK 双层架构、支持云端或本地模型（含 Ollama）自由切换、细粒度权限与人工审批机制并可在 NVIDIA OpenShell 沙箱中执行命令。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合希望把 AI 嵌入日常工作流的个人与团队用户，以及需要快速构建 agentic 应用的开发者，典型场景包括资料调研、文档撰写、代码评审和跨工具任务自动化。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">由吴恩达背书、定位为“AI 同事”的实用型桌面产品，加上开放 SDK 与本地模型支持，契合当前 agent 工具链和隐私可控的行业关注点，短期内获得大量 Star。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/andrewyng/openworker" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/koala73/worldmonitor">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/koala73/worldmonitor" target="_blank" class="card-title">koala73/worldmonitor</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (typescript)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3178c6"></span>
+                <span class="lang-name">TypeScript</span>
+                <span class="stars">&#9733; 94,684</span><span class="gained">+2,340 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">World Monitor 是一个开源的实时全球情报仪表盘，整合 AI 新闻聚合、地缘政治监控与基础设施追踪，为使用者提供统一的态势感知界面。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">同时提供 Web 仪表盘、REST API 与 MCP 服务器三种接入形态、覆盖地缘政治冲突、航运咽喉要道、市场行情与国家风险等多维实时数据、采用 TypeScript 实现并发布为 npm 包便于二次集成。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合情报分析人员、安全与风险研究团队、量化与宏观交易者，以及需要把全球实时事件数据接入自有系统或 AI 智能体的开发者。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">近十万 Star 的高关注度源于其将分散的全球事件数据统一为可编程接口，并原生支持 MCP，契合当下 AI 智能体获取实时外部情报的需求。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/koala73/worldmonitor" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/Infisical/infisical">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/Infisical/infisical" target="_blank" class="card-title">Infisical/infisical</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (typescript)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3178c6"></span>
+                <span class="lang-name">TypeScript</span>
+                <span class="stars">&#9733; 34,082</span><span class="gained">+1,735 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Infisical 是一个开源的安全基础设施平台，用于集中管理密钥、证书、特权访问和 AI Agent 访问权限，解决多环境、多团队下敏感凭据分散管理与泄露风险的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">统一管理密钥/证书/密钥材料与特权访问、支持自托管与云托管双模式、面向 AI Agent 的访问控制能力。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要合规与安全治理的研发团队、DevOps/SRE 平台团队，以及正在引入 AI Agent 并需管控其凭据访问的企业。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">安全左移与 AI Agent 普及带来凭据治理刚需，加上 MIT 开源、可自托管和 34000+ Star 的社区规模，使其近期持续受关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/Infisical/infisical" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/rustdesk/rustdesk">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/rustdesk/rustdesk" target="_blank" class="card-title">rustdesk/rustdesk</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (rust)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#dea584"></span>
+                <span class="lang-name">Rust</span>
+                <span class="stars">&#9733; 135,316</span><span class="gained">+1,680 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">RustDesk 是一款用 Rust 编写的开源远程桌面应用，主打自托管部署，作为 TeamViewer 等商业远程控制工具的免费替代方案。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">支持完全自建中继与信令服务器实现数据自主可控、基于 Rust 的高性能跨平台架构、内置端到端加密与多语言国际化支持。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合对数据隐私和合规有要求的企业、IT 运维团队及个人用户，用于远程办公、技术支持、服务器维护等需要自主掌控连接链路的场景。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">凭借自托管替代商业方案的定位、Rust 生态的性能与安全优势，以及远程办公需求持续增长，项目已积累超过 13 万 Star，成为开源远程桌面领域的头部项目。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/rustdesk/rustdesk" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/jackwener/OpenCLI">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/jackwener/OpenCLI" target="_blank" class="card-title">jackwener/OpenCLI</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (javascript)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#f1e05a"></span>
+                <span class="lang-name">JavaScript</span>
+                <span class="stars">&#9733; 33,441</span><span class="gained">+1,483 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">OpenCLI 是一个通用浏览器自动化命令行工具，把任意网站和已登录的 Chrome 会话转成确定性接口，供人类和 AI Agent 调用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">170+ 内置站点适配器、复用已登录 Chrome 会话免重复认证、面向 Claude Code/Cursor/MCP 等 Agent 的浏览器原语与确定性 CLI 接口。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要让 AI 编程助手操作网页的开发者，以及做数据抓取、表单填写、页面提取和端到端自动化的团队。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">AI Agent 与 MCP 生态爆发，浏览器操作成为 Agent 落地刚需，而它直接复用登录态、开箱即用的适配器降低了接入门槛。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/jackwener/OpenCLI" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/grapedjuice/ytm-rs">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/grapedjuice/ytm-rs" target="_blank" class="card-title">grapedjuice/ytm-rs</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (rust)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#dea584"></span>
+                <span class="lang-name">Rust</span>
+                <span class="stars">&#9733; 4,530</span><span class="gained">+1,139 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">ytm-rs 是一个用 Rust 编写的原生 YouTube Music 桌面客户端，面向 Windows、macOS 和 Linux，旨在替代基于 Electron 的臃肿播放器，提供轻量流畅的音乐播放体验。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">完全脱离 Electron 与浏览器内核、基于 egui 和 rodio 构建原生界面与音频管线、播放时内存占用仅约 130 MB、支持同步卡拉 OK 歌词与 30 套主题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合对资源占用敏感、追求原生性能体验的桌面用户，尤其是长期在后台播放音乐、希望替代官方网页版或 Electron 客户端的 Linux/macOS/Windows 用户。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">在 Electron 应用普遍臃肿的背景下，它以 Rust 原生实现和极低内存占用形成鲜明对比，加之跨平台支持与丰富的主题、歌词功能，契合开发者与极客群体对轻量桌面应用的需求，因而获得较高关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/grapedjuice/ytm-rs" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/GopeedLab/gopeed">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/GopeedLab/gopeed" target="_blank" class="card-title">GopeedLab/gopeed</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (go)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#00ADD8"></span>
+                <span class="lang-name">Go</span>
+                <span class="stars">&#9733; 29,911</span><span class="gained">+883 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Gopeed 是一款基于 Golang 与 Flutter 构建的跨平台高速下载管理器，统一支持 HTTP、BitTorrent、Magnet、HLS(m3u8)、FTP 和 ed2k 等多种协议，解决多协议下载工具分散、体验不统一的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">后端用 Go 实现高并发多协议下载引擎、前端用 Flutter 实现全平台一致的原生界面、提供可扩展的插件/扩展商店机制。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要在 Windows、macOS、Linux、移动端等多平台统一管理下载任务的普通用户与开发者，也适合作为自建下载服务或二次开发的基础框架。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">近 3 万 Star 且登上 Trendshift 榜单，跨平台多协议一体化、活跃的扩展生态与持续迭代使其在开源下载工具中保持较高关注度。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/GopeedLab/gopeed" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/AlexsJones/llmfit">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/AlexsJones/llmfit" target="_blank" class="card-title">AlexsJones/llmfit</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (rust)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#dea584"></span>
+                <span class="lang-name">Rust</span>
+                <span class="stars">&#9733; 40,603</span><span class="gained">+868 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">llmfit 是一个用 Rust 编写的命令行工具，通过检测本机 CPU、内存、GPU 与显存配置，推荐能在当前硬件上舒适运行的开源大语言模型及其量化版本。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">覆盖数百个模型与推理提供商、支持多种量化方案匹配、新增集群模式可对 Kubernetes/Ray 集群的 GPU 资源做部署前规划。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合本地部署 LLM 的开发者、需要评估硬件选型或规划 GPU 集群推理容量的运维与基础设施团队。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">一键解决&quot;我的机器能跑什么模型&quot;这一高频痛点，叠加集群规划能力与 Rust 单二进制分发，近期在开发者社区快速走红。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/AlexsJones/llmfit" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/elastic/elasticsearch">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/elastic/elasticsearch" target="_blank" class="card-title">elastic/elasticsearch</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (java)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#b07219"></span>
+                <span class="lang-name">Java</span>
+                <span class="stars">&#9733; 79,494</span><span class="gained">+681 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Elasticsearch 是一个免费开源的分布式搜索与分析引擎，同时兼具可扩展数据存储和向量数据库能力，用于解决海量数据的近实时检索、日志分析与 AI 应用集成问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">基于 Lucene 构建的近实时全文检索、原生向量搜索与生成式 AI/RAG 集成能力、分布式架构下的水平扩展与高可用性。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要构建搜索引擎、日志与指标分析平台、APM 监控、安全日志分析以及 RAG 和向量检索应用的开发团队与企业运维人员。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为 Elastic Stack 的核心组件，凭借近 8 万 Star 的长期积累，加上向量搜索和 RAG 等 AI 场景的持续加码，使其在搜索与可观测性领域保持高关注度。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/elastic/elasticsearch" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/termux/termux-app">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/termux/termux-app" target="_blank" class="card-title">termux/termux-app</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (java)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#b07219"></span>
+                <span class="lang-name">Java</span>
+                <span class="stars">&#9733; 67,016</span><span class="gained">+567 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Termux 是运行在 Android 上的终端模拟器与 Linux 环境应用，让用户无需 root 即可在手机上获得完整的命令行体验。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">内置终端模拟与包管理生态、通过 termux-packages 提供大量可安装的 Linux 软件包、支持在 Android 上运行完整的 Linux 用户空间工具链。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合移动开发者、运维工程师、安全研究人员及需要在手机上使用 SSH、脚本、编译工具或学习 Linux 命令行的用户。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">Star 数超过 6.7 万，近期因 Android 12+ 进程限制导致后台被杀的问题引发广泛讨论，同时项目公开招募维护者，社区关注度持续走高。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/termux/termux-app" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/prometheus/prometheus">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/prometheus/prometheus" target="_blank" class="card-title">prometheus/prometheus</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (go)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#00ADD8"></span>
+                <span class="lang-name">Go</span>
+                <span class="stars">&#9733; 68,452</span><span class="gained">+395 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Prometheus 是 CNCF 旗下的开源系统与服务监控系统及时间序列数据库，用于采集指标、评估规则表达式并触发告警。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">多维数据模型与 PromQL 查询语言、基于拉取的指标采集机制、内置告警规则评估与触发能力。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合云原生环境下的运维与 SRE 团队，用于 Kubernetes 集群、微服务及基础设施的指标监控与告警。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为云原生监控的事实标准，生态成熟、社区活跃，长期保持高关注度与广泛采用。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/prometheus/prometheus" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/prettier/prettier">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/prettier/prettier" target="_blank" class="card-title">prettier/prettier</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (javascript)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#f1e05a"></span>
+                <span class="lang-name">JavaScript</span>
+                <span class="stars">&#9733; 52,808</span><span class="gained">+350 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Prettier 是一个“有主见”的代码格式化工具，通过解析代码并按统一规则重新输出，彻底消除团队在代码风格上的争论。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">覆盖 JavaScript、TypeScript、CSS、HTML、Vue、GraphQL、Markdown、YAML 等数十种语言、基于 AST 解析后重新打印以保证输出确定性、支持插件机制扩展新语言、可与 ESLint 等工具链集成并支持编辑器保存即格式化。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合前端与全栈团队、开源项目维护者以及任何需要统一多语言代码风格的个人开发者，常用于 CI 流水线、Git 提交钩子和 IDE 实时格式化。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为事实上的代码格式化标准，被大量主流框架与工具链默认集成，npm 周下载量极高，52k+ Star 体现了其在前端生态中的基础设施地位。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/prettier/prettier" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/rancher/rancher">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/rancher/rancher" target="_blank" class="card-title">rancher/rancher</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (go)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#00ADD8"></span>
+                <span class="lang-name">Go</span>
+                <span class="stars">&#9733; 26,445</span><span class="gained">+350 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Rancher 是一个面向生产环境的企业级开源容器管理平台，核心解决多集群 Kubernetes 的统一部署、运维与治理问题，让组织在任何基础设施上都能便捷地运行 K8s。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">支持跨任意环境（公有云、私有云、边缘、裸金属）统一纳管 Kubernetes 集群、提供集中式多集群 RBAC 权限与策略治理、内置应用目录与 DevOps 工作流集成能力。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要在生产环境中规模化运维多个 Kubernetes 集群的企业平台团队、SRE 与 DevOps 团队，以及有合规与 IT 治理要求的组织。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为 CNCF 生态中成熟的多集群管理方案，凭借 2.6 万+ Star 的社区基础、持续稳定的版本迭代（如 v2.16.0）以及与 SUSE/AWS Marketplace 的生态整合，长期保持较高关注度。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/rancher/rancher" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/grafana/loki">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/grafana/loki" target="_blank" class="card-title">grafana/loki</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (go)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#00ADD8"></span>
+                <span class="lang-name">Go</span>
+                <span class="stars">&#9733; 29,665</span><span class="gained">+314 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Loki 是受 Prometheus 启发的水平可扩展、高可用、多租户日志聚合系统，通过只索引日志流的标签元数据而非日志全文，解决传统日志系统存储成本高、运维复杂的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">仅索引标签元数据而不做全文索引以大幅降低存储与运维成本、复用 Prometheus 标签体系实现指标与日志的无缝关联查询、原生适配 Kubernetes Pod 日志自动抓取与索引。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合已使用 Prometheus 与 Grafana 的可观测性团队，尤其是 Kubernetes 环境下的日志采集与查询场景，以及追求低成本、易运维日志平台的工程团队。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为 Grafana 生态的核心日志组件，凭借与 Prometheus 标签模型的一致性和对云原生场景的深度适配，持续吸引大量云原生与可观测性领域用户关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/grafana/loki" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/fluxcd/flux2">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/fluxcd/flux2" target="_blank" class="card-title">fluxcd/flux2</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (go)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#00ADD8"></span>
+                <span class="lang-name">Go</span>
+                <span class="stars">&#9733; 8,800</span><span class="gained">+242 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Flux v2 是面向 Kubernetes 的开源持续交付工具，用于让集群与 Git 仓库、OCI 制品等配置源保持同步，并在有新代码时自动完成部署更新。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">基于 Kubernetes API 扩展系统从零构建、由可组合的 GitOps Toolkit API 与专用工具组成、支持多租户与任意数量 Git 仓库同步。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合使用 Kubernetes 的 DevOps/SRE 团队和平台工程团队，用于 GitOps 驱动的应用与基础设施持续交付、多集群配置管理及自动化发布。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为 CNCF 毕业项目，被众多组织与云厂商用于生产环境，且具备 SLSA 3 级供应链安全评估与 OpenSSF Scorecard 等安全背书，因而持续受到关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/fluxcd/flux2" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/ghorbelhamdi/buddy-android">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/ghorbelhamdi/buddy-android" target="_blank" class="card-title">ghorbelhamdi/buddy-android</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (java)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#b07219"></span>
+                <span class="lang-name">Java</span>
+                <span class="stars">&#9733; 507</span><span class="gained">+71 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Buddy 是一款 Android 悬浮气泡式 AI 助手，让 Claude Code、Codex、Gemini、Grok 等大模型代理直接操作用户手机，通过读取屏幕、点击和输入来代用户完成操作。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">无需 root、无需 adb、无需连接 PC 即可运行、支持多家 AI 代理后端并复用用户自有订阅计划、敏感操作（发送、发布、购买、删除）前强制人工确认。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合希望用自然语言指令自动化手机日常操作（如回复消息、加购物车）的 Android 11+ 用户，以及关注本地化、开源 AI 代理方案的开发者。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">以“手机端 AI 代理”这一新兴形态切入，主打零门槛部署与隐私可控，加上多模型兼容和 F-Droid 分发，近期在 AI 助手与移动自动化社区获得关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/ghorbelhamdi/buddy-android" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/PaperMC/Paper">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/PaperMC/Paper" target="_blank" class="card-title">PaperMC/Paper</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (java)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#b07219"></span>
+                <span class="lang-name">Java</span>
+                <span class="stars">&#9733; 12,887</span><span class="gained">+37 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Paper 是使用最广泛的高性能 Minecraft 服务端实现，基于 Spigot/CraftBukkit 分支，旨在修复原版游戏机制不一致并提升服务器性能。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">异步区块加载与实体优化等性能改进、丰富的插件 API 扩展、修复大量原版游戏机制 Bug 并保持与 Bukkit/Spigot 插件生态兼容。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合 Minecraft 服务器管理员搭建生产级多人服务器，以及插件开发者基于其 API 开发高性能扩展插件。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为主流服务端的事实标准，持续跟进 Minecraft 新版本更新，社区活跃且被大量服务器和插件生态依赖，长期保持高关注度。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/PaperMC/Paper" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="trending" data-bookmark-key="https://github.com/LiteLDev/LeviLauncher-Android">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/LiteLDev/LeviLauncher-Android" target="_blank" class="card-title">LiteLDev/LeviLauncher-Android</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#0e7a3f">Trending (java)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#b07219"></span>
+                <span class="lang-name">Java</span>
+                <span class="stars">&#9733; 799</span><span class="gained">+27 this week</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">LeviLauncher 的 Android 版本，是一款面向 Minecraft 基岩版的轻量级第三方启动器，用于在安卓设备上管理游戏实例与模组加载。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">与 Windows 版共享统一文档与配置体系、支持原生模组开发与加载、采用 Apache 2.0 开源协议且兼容 Android 9.0 及以上。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合在安卓手机或平板上玩 Minecraft 基岩版、需要多实例管理或加载自定义模组的玩家与模组开发者。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为 LiteLDev 官方跨平台启动器生态的移动端延伸，叠加基岩版模组社区需求，短期内获得近 800 星关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/LiteLDev/LeviLauncher-Android" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+            </div>
+        </section>
+        <section class="section" id="section-star_growth">
+            <h2 class="section-title">🚀 Star 飙升 <span class="count">(12)</span></h2>
+            <div class="card-grid">
+                
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/51bodila/all-uncensored-ai">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/51bodila/all-uncensored-ai" target="_blank" class="card-title">51bodila/all-uncensored-ai</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 6,567</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">一个面向本地部署的开源工具，通过一条命令自动检测设备硬件、从数百个模型中挑选最适合的无审查（uncensored）模型，并完成 Ollama 安装与调优，让用户在电脑或手机上拥有免费、离线、私密的 AI。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">自动读取 GPU/内存/磁盘并匹配最强可运行模型、按可用内存动态设置 8K–64K 上下文以解决 Ollama 默认 4K 导致长对话失忆、内置 `uai test` 用 20 个无害问题检验模型是否拒绝回答。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合希望摆脱云端 AI 审查与隐私顾虑的个人用户，在 Windows/macOS/Linux 电脑或 iPhone/Android 手机上本地运行私密对话模型。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">本地无审查模型需求旺盛，项目以“一条命令搞定选型与安装”大幅降低门槛，且 6567 Star 反映出社区对离线私密 AI 方案的高度关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/51bodila/all-uncensored-ai" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/RitOnchain/awesome-claude-trading">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/RitOnchain/awesome-claude-trading" target="_blank" class="card-title">RitOnchain/awesome-claude-trading</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 4,553</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">这是一个面向量化交易学习者的精选资源合集，以 Claude 作为导师、编码助手和风控角色，帮助用户从零开始学习量化交易。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">收录44个交易策略、13个可运行回测代码、100条Claude提示词、覆盖链上交易与面试准备等多维度内容。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合量化交易初学者、希望借助AI辅助开发交易策略的开发者，以及准备量化岗位面试的求职者使用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">AI辅助编程与量化交易结合是当前热门方向，项目以Claude为核心提供系统化学习路径，加上内容体量大、多语言支持，近期获得较高关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/RitOnchain/awesome-claude-trading" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/51bodila/quant-trading-math">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/51bodila/quant-trading-math" target="_blank" class="card-title">51bodila/quant-trading-math</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 3,873</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">这是一个系统化整理量化交易核心数学知识的开源仓库，将交易机器人背后的数学原理拆解为10个层级、50个公式，并提供可直接导入的Python实现，解决量化从业者“公式看得懂但不会用、面试考到答不上”的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">每个公式配套一句话直觉解释、逐步演算的盈利逻辑、可点击展开的面试题答案、以及经过测试的Python函数；共152个函数、226个测试用例全部通过，仅依赖numpy和scipy；额外提供150个MCP工具接口，便于接入AI代理或自动化工作流。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合量化交易初学者、准备量化岗位面试的求职者、需要快速查阅并复用数学模块的策略开发者，以及希望把量化公式接入LLM工具链的工程师。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">以“10层50公式”的渐进式学习路径降低了量化数学的入门门槛，同时兼顾面试准备与工程可用性，加上MCP工具集成贴合当下AI代理开发趋势，因而在短时间内获得较高关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/51bodila/quant-trading-math" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/anshpay/simbox">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/anshpay/simbox" target="_blank" class="card-title">anshpay/simbox</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 3,294</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">simbox 是一个面向 Linux 的 Apple 生态统一编排与性能加速层，让开发者无需 Mac 即可运行 iOS/iPadOS/watchOS/tvOS/visionOS 模拟器并完成 SwiftUI/XCTest 构建，同时提供 macOS KVM 虚拟机支持。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">基于 x86sim、reims-vgpu 与 xtool 构建、零 macOS 虚拟机直接运行未修改的 ARM64 模拟器、316ms 即时唤醒的 macOS KVM 与统一开源 CLI 编排。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合在 Linux 环境下开发、测试和 CI 构建 Apple 平台应用的团队与个人开发者，尤其是需要 SwiftUI、XCTest、React Native 或 Flutter 跨平台构建且缺乏 Mac 硬件的场景。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">以“无 Mac 开发 Apple 应用”这一强需求切入，叠加近原生速度、零 VM 模拟器和即时唤醒 KVM 等性能卖点，在 Linux 开发者社区引发广泛关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/anshpay/simbox" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/Misakago/langcore-live2d-studio">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/Misakago/langcore-live2d-studio" target="_blank" class="card-title">Misakago/langcore-live2d-studio</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3178c6"></span>
+                <span class="lang-name">TypeScript</span>
+                <span class="stars">&#9733; 3,242</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">LangCore Live2D Studio 是一个基于 WebGL2 的开源 Live2D 动画与本地面捕工作台，让用户在浏览器中直接驱动虚拟角色并制作全息卡片，无需安装专业软件。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">WebGL2 实时渲染管线、MediaPipe 本地人脸捕捉驱动、支持 ARKit 52 表情通道与 Physics3 物理模拟、纯前端本地处理无需上传数据。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合虚拟主播、二次元内容创作者、Live2D 爱好者以及需要轻量级面捕动画工具的前端开发者，用于角色试玩、口型同步演示和创意卡片制作。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">以“公益站”形式免费开放多角色胶囊试玩降低了 Live2D 使用门槛，叠加本地隐私友好的面捕方案和活跃的多语言社区运营，近期获得较高关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/Misakago/langcore-live2d-studio" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/RitOnchain/awesome-free-ai-apis">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/RitOnchain/awesome-free-ai-apis" target="_blank" class="card-title">RitOnchain/awesome-free-ai-apis</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 2,808</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">这是一个精选免费 AI API 资源的开源清单项目，汇总了经过验证的免费大模型 API 提供商与可用模型，帮助开发者快速找到可用的免费 AI 接口。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">收录 89 家已验证提供商与 458 个免费模型、标注 82 家无需信用卡即可注册、提供 Claude Code 等工具的接入配置指南并持续更新免费额度变动。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合个人开发者、独立项目作者、学生和预算有限的团队，用于原型开发、实验性 AI 应用、学习大模型调用以及寻找零成本替代方案。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">免费 AI 额度是开发者高频刚需，项目以“已验证、无信用卡、月度免费请求量”等实用维度筛选，降低了试错成本，因此获得较高关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/RitOnchain/awesome-free-ai-apis" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/ACE-Music/ACE-Music-V1-Flash">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank" class="card-title">ACE-Music/ACE-Music-V1-Flash</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 2,301</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">ACE Music V1 Flash 是 ACE Music v1 面向本地推理的版本，可在个人电脑上通过文本生成完整歌曲并实时流式播放，解决本地高质量音乐生成与低延迟推理的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">基于 Qwen3.5 2B 改造的循环 Transformer 架构、2B 语言模型加 DiT 与音频解码器的三段式流水线、支持 MLX、PyTorch/vLLM 与 C++ 多后端并实现快于播放速度的流式输出。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合本地部署音乐生成的研究者、开发者与创作者，用于文本到整曲生成、实时流式音频合成及离线音乐创作实验。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">ACE Music v1 在 Artificial Analysis 人声榜排名第一，Flash 版本在开源权重模型中于 WSB 与 ASB 基准上取得领先的歌曲质量与提示词遵循度，加之本地流式推理能力，因而近期获得较高关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/anomalyco/tear">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/anomalyco/tear" target="_blank" class="card-title">anomalyco/tear</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3178c6"></span>
+                <span class="lang-name">TypeScript</span>
+                <span class="stars">&#9733; 1,774</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Tear 是一个用于在真实软件中查找并发、状态与协议缺陷的确定性模拟与基于模型的测试工具包，通过驱动真实应用而非 mock 来验证代码正确性。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">以确定性方式控制网络、时钟与调度器来编排多进程/浏览器/移动端系统、支持 TypeScript/Rust/Swift 多语言属性测试并共享同一引擎、失败时自动收缩到最小复现输入并提供精确回放令牌。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要验证并发竞态、丢失更新、重复认领等问题的后端服务、客户端-服务端系统、浏览器组件及移动应用开发者，尤其适用于已有 Bun/Vitest/Jest/cargo test 等测试框架的团队。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">近期受关注源于其“驱动真实应用、零 mock”的测试理念，以及可让 AI 代理直接编写 Tear 模型来发现缺陷的 SKILL.md 工作流，契合当下对确定性测试与智能体辅助调试的需求。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/anomalyco/tear" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/anomalyco/blood">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/anomalyco/blood" target="_blank" class="card-title">anomalyco/blood</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#999999"></span>
+                <span class="lang-name">N/A</span>
+                <span class="stars">&#9733; 1,749</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Blood 是一门强调内存安全的系统级编程语言，通过彻底移除 unsafe 代码、引入类型化效应与所有权/值语义，试图在系统编程领域兼顾安全性与性能。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">零 unsafe 的强制安全模型、类型化效应系统（typed effects）、所有权与值语义结合、自举编译器（self-hosting compiler）。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合系统编程语言研究者、对 Rust 安全模型感兴趣但希望更严格约束的开发者，以及需要高性能且内存安全的 CLI 工具用户（项目已提供 bgrep、bfd、bdu、bjq、bawk 等替代工具）。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">项目以“零 unsafe”和自举编译器为卖点，且已发布多个性能超越 ripgrep、fd、jq 等主流工具的纯 Blood 实现，编译器源码即将开源，引发系统编程社区关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/anomalyco/blood" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/petergpt/cpp-3d-styles">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/petergpt/cpp-3d-styles" target="_blank" class="card-title">petergpt/cpp-3d-styles</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#f34b7d"></span>
+                <span class="lang-name">C++</span>
+                <span class="stars">&#9733; 1,557</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">这是一个用纯 C++ 代码构建 3D 动画短片的风格库，收录 630 个动画风格和 15 部较长影片，解决&quot;如何用代码而非传统 DCC 工具制作可精确调控的 3D 影像&quot;的问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">场景完全以代码描述、可单独调整某个动作的时间轴而不影响镜头其余部分、每个风格附带六秒成片与配方说明及对应 C++ 源码。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合使用编码智能体（coding agents）生成 3D 内容的开发者、想研究程序化建模与渲染管线的图形学爱好者，以及需要快速复用镜头语言与视觉风格的短片创作者。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">近期受关注源于&quot;编码智能体擅长用 C++ 制作 3D 影片&quot;这一实践验证，加上 630 个风格可在线浏览、15 部影片提供完整镜头与源码对照，形成了可检索、可复用的代码化影视素材库。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/petergpt/cpp-3d-styles" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/erkamyaman/sleepytoken">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/erkamyaman/sleepytoken" target="_blank" class="card-title">erkamyaman/sleepytoken</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#dea584"></span>
+                <span class="lang-name">Rust</span>
+                <span class="stars">&#9733; 1,451</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">sleepytoken 是一个用 Rust 编写的自动化工具，在夜间利用 AI 订阅中未用完的 token 配额，读取用户的笔记和 agent 会话，把被搁置的想法交给编码 agent 自动构建成项目。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">自动识别并消耗即将重置的剩余 AI 配额、从笔记与 agent 会话中挖掘未完成的想法、夜间无人值守地驱动编码 agent 完成项目构建。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合有 AI 编程订阅、经常有大量配额浪费、且积累了许多未动手想法的开发者，用于夜间批量孵化个人项目或原型。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">切中了 AI 订阅配额浪费这一普遍痛点，加上“睡觉时让 agent 干活”的自动化叙事和 Rust 原生跨平台实现，近期在开发者社区获得较高关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/erkamyaman/sleepytoken" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="star_growth" data-bookmark-key="https://github.com/warpdotdev/open-factory-spec">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/warpdotdev/open-factory-spec" target="_blank" class="card-title">warpdotdev/open-factory-spec</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#c9820a">Star 飙升</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#999999"></span>
+                <span class="lang-name">N/A</span>
+                <span class="stars">&#9733; 1,296</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Open Factory Spec 是一个开放、声明式的规范，用于以代码形式定义“软件工厂”，即把分散在各开发者机器上的智能体配置统一为团队共享的单一配置，从而让团队能共同构建、度量并改进智能体产出。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">以结构化 Markdown 与 YAML 描述工厂架构、通过 factory.yaml 统一声明仓库、默认值、治理与蓝图、将智能体、工作流、触发器、执行环境、治理控制与评估回路组织为协同系统。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合希望把 AI 编码智能体从个人本地配置升级为团队级共享基础设施的工程团队，用于定义多智能体流水线、自动化触发、沙箱运行环境与治理评估流程。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">由 Warp 团队开源，契合当前 AI 智能体工程化与“软件工厂”趋势，提供跨基础设施的开放标准，因而近期获得较多关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/warpdotdev/open-factory-spec" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+    </div>
+            </div>
+        </section>
+        <section class="section" id="section-hackernews">
+            <h2 class="section-title">🔶 HackerNews 热议 <span class="count">(2)</span></h2>
+            <div class="card-grid">
+                
+    <div class="card" data-source="hackernews" data-bookmark-key="https://github.com/tiann/iDroid">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/tiann/iDroid" target="_blank" class="card-title">tiann/iDroid</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#ff6600">HackerNews (528 pts)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#999999"></span>
+                <span class="lang-name">N/A</span>
+                
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">iDroid 是一个在 Android 普通应用内原生运行未修改 iOS 系统的实验性项目，目标是让 iOS 主屏与应用在 Android 手机上直接跑起来，无需刷机、root 或 CPU 模拟。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">以自研的 ikernel 替代苹果 XNU 内核、无 CPU 指令翻译与 hypervisor 的原生 arm64 执行、Metal 图形硬件加速最高支持 120 FPS。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合系统底层与虚拟化方向的研究者、逆向与内核爱好者，以及想在 Android 设备上体验 iOS 环境的极客用户，用于技术验证与演示。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">以“在普通 App 里跑 iOS”这一反常识目标引发关注，配合演示视频与在线交互预览降低体验门槛，且明确不内置苹果软件、固件由用户设备自行从苹果服务器下载，规避了分发争议。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/tiann/iDroid" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            <a href="https://news.ycombinator.com/item?id=50833569" target="_blank" class="community-link">HN 讨论 (528 pts)</a>
+        </div>
+        
+    </div>
+
+    <div class="card" data-source="hackernews" data-bookmark-key="https://github.com/QwenLM/Qwen-SVG">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/QwenLM/Qwen-SVG" target="_blank" class="card-title">QwenLM/Qwen-SVG</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#ff6600">HackerNews (765 pts)</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#999999"></span>
+                <span class="lang-name">N/A</span>
+                
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Qwen-SVG 是通义千问团队提出的多模态生成框架，用一套完全以代码书写的共享表示统一生成视觉、语言与音频，旨在从根源上解决跨模态语义对齐问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">以 SVG 式代码作为显式、可解释的统一表示、视觉用 path/linearGradient/animateTransform 绘制图形与动效、语言用 text 与 path 排布多语言文字及书法笔画、音频同样纳入同一代码表示体系。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合多模态生成模型研究者、需要可解释跨模态表示与可控生成能力的开发者，以及探索统一生成范式的学术与工程团队。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">项目来自 Qwen 官方并配套论文与博客发布，提出“用代码统一多模态”的新范式，概念新颖且具话题性，因而受到关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/QwenLM/Qwen-SVG" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            <a href="https://news.ycombinator.com/item?id=50837516" target="_blank" class="community-link">HN 讨论 (765 pts)</a>
+        </div>
+        
+    </div>
+            </div>
+        </section>
+        <section class="section" id="section-releases">
+            <h2 class="section-title">📦 新版本发布 <span class="count">(6)</span></h2>
+            <div class="card-grid">
+                
+    <div class="card" data-source="releases" data-bookmark-key="https://github.com/langchain-ai/langchain">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/langchain-ai/langchain" target="_blank" class="card-title">langchain-ai/langchain</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#6e40c9">新版本发布: langchain-openai==1.8.9</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 150,790</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">LangChain 是一个用于构建智能体（Agent）和 LLM 驱动应用的 Python 框架，通过可互操作的组件与第三方集成简化 AI 应用开发，并帮助开发者在底层技术演进时保持架构的可延续性。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">统一的模型初始化接口（如 init_chat_model 一行接入多家模型）、丰富的第三方集成与可组合的链式组件生态、与 LangGraph 编排层及 Deep Agents 高层封装形成分层架构。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合 AI 应用开发者、后端工程师和原型团队，用于构建聊天机器人、RAG 检索问答、工具调用智能体以及需要多模型切换的生产级 LLM 应用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为 LLM 应用开发的事实标准框架，其 15 万+ Star 与持续高频的版本迭代（如 langchain-openai 1.8.9 对工具调用与模型兼容性的修复）使其在智能体工程化浪潮中保持核心关注度。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/langchain-ai/langchain" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+        <div class="release-info">
+            <span class="release-tag">langchain-openai==1.8.9</span>
+            <span class="release-date">2026-12-12</span>
+            <a href="https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9" target="_blank" class="release-link">Release Notes</a>
+        </div>
+    </div>
+
+    <div class="card" data-source="releases" data-bookmark-key="https://github.com/vercel/next.js">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/vercel/next.js" target="_blank" class="card-title">vercel/next.js</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#6e40c9">新版本发布: v16.6.0-canary.18</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#f1e05a"></span>
+                <span class="lang-name">JavaScript</span>
+                <span class="stars">&#9733; 144,021</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Next.js 是 Vercel 推出的 React 全栈 Web 框架，通过扩展最新 React 特性并集成基于 Rust 的 JavaScript 工具链，帮助开发者构建高性能全栈应用。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">支持服务端渲染与静态生成等多种渲染模式、集成基于 Rust 的构建工具链实现极速编译、提供开箱即用的全栈能力与路由体系。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要 SEO 友好、首屏性能要求高的中大型 Web 应用开发者，以及希望用统一框架完成前后端开发的团队。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为 React 生态事实标准框架之一，被全球众多大型企业采用，持续高频迭代并拥有庞大社区，Star 数已超 14 万。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/vercel/next.js" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+        <div class="release-info">
+            <span class="release-tag">v16.6.0-canary.18</span>
+            <span class="release-date">2026-12-13</span>
+            <a href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.18" target="_blank" class="release-link">Release Notes</a>
+        </div>
+    </div>
+
+    <div class="card" data-source="releases" data-bookmark-key="https://github.com/denoland/deno">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/denoland/deno" target="_blank" class="card-title">denoland/deno</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#6e40c9">新版本发布: v2.9.9</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#dea584"></span>
+                <span class="lang-name">Rust</span>
+                <span class="stars">&#9733; 109,123</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Deno 是一个基于 V8、Rust 和 Tokio 构建的现代 JavaScript、TypeScript 与 WebAssembly 运行时，旨在以安全默认值和优秀开发体验解决传统 Node.js 生态中权限失控、配置繁琐等问题。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">默认安全沙箱与显式权限模型、原生 TypeScript 支持无需额外编译配置、内置工具链与 Web 标准 API 一体化。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要高安全性的服务端开发、CLI 工具、边缘计算与 Web 服务器场景，也适合希望开箱即用、减少构建配置的 JS/TS 开发者。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为 Node.js 的现代替代方案持续获得关注，近期版本迭代活跃，新增部署配置与权限、覆盖率等修复，加之十万级 Star 规模，使其保持较高社区热度。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/denoland/deno" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+        <div class="release-info">
+            <span class="release-tag">v2.9.9</span>
+            <span class="release-date">2026-12-09</span>
+            <a href="https://github.com/denoland/deno/releases/tag/v2.9.9" target="_blank" class="release-link">Release Notes</a>
+        </div>
+    </div>
+
+    <div class="card" data-source="releases" data-bookmark-key="https://github.com/fastapi/fastapi">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/fastapi/fastapi" target="_blank" class="card-title">fastapi/fastapi</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#6e40c9">新版本发布: 0.168.0</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 105,387</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">FastAPI 是一个基于 Python 标准类型提示构建的高性能现代 Web API 框架，旨在让开发者用更少代码快速构建可投入生产的接口服务。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">性能对标 NodeJS 与 Go（依托 Starlette 和 Pydantic）、基于类型提示自动生成交互式文档与数据校验、支持 `@contextmanager` 与 `@asynccontextmanager` 依赖注入。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要快速开发 RESTful API 的后端工程师、数据科学与机器学习模型服务化团队，以及追求异步高性能与自动文档的中小型服务项目。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为 Python 生态中增长最快的 Web 框架之一，Star 数已突破 10 万，近期还推出面向 AI 编码代理的官方技能支持，进一步强化其在 AI 辅助开发时代的吸引力。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/fastapi/fastapi" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+        <div class="release-info">
+            <span class="release-tag">0.168.0</span>
+            <span class="release-date">2026-12-11</span>
+            <a href="https://github.com/fastapi/fastapi/releases/tag/0.168.0" target="_blank" class="release-link">Release Notes</a>
+        </div>
+    </div>
+
+    <div class="card" data-source="releases" data-bookmark-key="https://github.com/angular/angular">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/angular/angular" target="_blank" class="card-title">angular/angular</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#6e40c9">新版本发布: v22.4.0-next.1</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3178c6"></span>
+                <span class="lang-name">TypeScript</span>
+                <span class="stars">&#9733; 101,553</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">Angular 是一个基于 TypeScript 的现代 Web 开发平台，用于构建移动端和桌面端 Web 应用，提供从开发到部署的完整解决方案。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">内置依赖注入与模块化架构、强大的 CLI 工具链与 Schematics 代码生成、支持服务端渲染与懒加载等高级特性。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合企业级中大型前端项目团队，以及需要长期维护、跨平台交付和强类型保障的 Web 应用开发场景。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为长期活跃的主流前端框架，凭借稳定的生态、持续的版本迭代和超十万 Star 的社区规模，持续受到开发者关注。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/angular/angular" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+        <div class="release-info">
+            <span class="release-tag">v22.4.0-next.1</span>
+            <span class="release-date">2026-12-10</span>
+            <a href="https://github.com/angular/angular/releases/tag/v22.4.0-next.1" target="_blank" class="release-link">Release Notes</a>
+        </div>
+    </div>
+
+    <div class="card" data-source="releases" data-bookmark-key="https://github.com/openai/openai-python">
+        <div class="card-header">
+            <div class="card-title-row">
+                <a href="https://github.com/openai/openai-python" target="_blank" class="card-title">openai/openai-python</a>
+                <div class="card-actions">
+                    <button class="mark-button" type="button" aria-label="标记这个项目" aria-pressed="false" title="标记这个项目">
+                        <span class="mark-icon">☆</span>
+                        <span class="mark-text">标记</span>
+                    </button>
+                    <span class="source-badge" style="background-color:#6e40c9">新版本发布: v3.68.0</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span class="lang-dot" style="background-color:#3572A5"></span>
+                <span class="lang-name">Python</span>
+                <span class="stars">&#9733; 32,369</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+            <div class="summary-section">
+                <span class="section-label" style="color:#6e40c9;border-color:#6e40c9">定位</span>
+                <span class="section-content">OpenAI 官方 Python SDK，为 Python 3.10+ 应用提供对 OpenAI REST API 的便捷访问，解决开发者手动封装 HTTP 请求、处理类型与认证的重复工作。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#cf222e;border-color:#cf222e">亮点</span>
+                <span class="section-content">由 OpenAPI 规范自动生成并覆盖全部请求参数与响应字段的类型定义、基于 HTTPX2 同时提供同步与异步客户端、支持工作负载身份认证等企业级安全接入方式。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#0969da;border-color:#0969da">场景</span>
+                <span class="section-content">适合需要在 Python 后端服务、AI 应用、自动化脚本或云原生环境中集成 OpenAI 模型能力的开发者，尤其是对类型安全和异步并发有要求的工程团队。</span>
+            </div>
+            <div class="summary-section">
+                <span class="section-label" style="color:#bc4c00;border-color:#bc4c00">热度</span>
+                <span class="section-content">作为官方维护的核心 SDK，随 Responses API 等新接口持续迭代，近期版本新增 agent 会话过期支持，加之 AI 应用开发需求旺盛，使其长期保持高关注度。</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://github.com/openai/openai-python" target="_blank" class="repo-link">&#128279; 查看项目</a>
+            
+        </div>
+        
+        <div class="release-info">
+            <span class="release-tag">v3.68.0</span>
+            <span class="release-date">2026-12-12</span>
+            <a href="https://github.com/openai/openai-python/releases/tag/v3.68.0" target="_blank" class="release-link">Release Notes</a>
+        </div>
+    </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>由 GitHub Weekly Report 系统自动生成 | 数据来源于 GitHub / HackerNews / Reddit</p>
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const storageKey = "github-weekly-marked-projects";
+
+            function readMarked() {
+                try {
+                    return new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
+                } catch (error) {
+                    return new Set();
+                }
+            }
+
+            function writeMarked(marked) {
+                localStorage.setItem(storageKey, JSON.stringify(Array.from(marked)));
+            }
+
+            function updateCard(card, button, isMarked) {
+                card.classList.toggle("is-marked", isMarked);
+                button.setAttribute("aria-pressed", isMarked ? "true" : "false");
+                button.title = isMarked ? "取消标记" : "标记这个项目";
+                button.setAttribute("aria-label", isMarked ? "取消标记这个项目" : "标记这个项目");
+                button.querySelector(".mark-icon").textContent = isMarked ? "★" : "☆";
+                button.querySelector(".mark-text").textContent = isMarked ? "已标记" : "标记";
+            }
+
+            const marked = readMarked();
+            document.querySelectorAll(".card[data-bookmark-key]").forEach((card) => {
+                const key = card.dataset.bookmarkKey;
+                const button = card.querySelector(".mark-button");
+                if (!key || !button) {
+                    return;
+                }
+
+                updateCard(card, button, marked.has(key));
+
+                button.addEventListener("click", () => {
+                    const nextMarked = !marked.has(key);
+                    if (nextMarked) {
+                        marked.add(key);
+                    } else {
+                        marked.delete(key);
+                    }
+                    writeMarked(marked);
+                    updateCard(card, button, nextMarked);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
